@@ -28,3 +28,14 @@ A DevCalc é uma API REST simples, escrita em Java com o framework Javalin, que 
 * `GET /subtract?a=10&b=5`
 * `GET /multiply?a=10&b=5`
 * `GET /divide?a=10&b=5`
+
+
+## Imagens Docker e Docker Hub
+
+As imagens da aplicação `devcalc-api` foram construídas e enviadas para o Docker Hub, comprovando a etapa de empacotamento do pipeline de CI/CD.
+
+* **Usuário Docker Hub:** `nayand4`
+* **Repositório:** `nayand4/devcalc-api`
+* **Link Direto:** [Acessar Imagens no Docker Hub](https://hub.docker.com/r/nayand4/devcalc-api)
+* **Tags Publicadas:** `1.0.0` (sem multistage) e `latest` (para deploy).
+
