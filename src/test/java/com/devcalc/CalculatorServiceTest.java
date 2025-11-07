@@ -10,6 +10,7 @@ public class CalculatorServiceTest {
 
     @Test
     void testAdd() {
+        // assertEquals(10.0, service.add(10.0, 5.0), "10 + 5 deve ser 10 (PROPOSITADAMENTE FALHO)");
         assertEquals(15.0, service.add(10.0, 5.0), "10 + 5 deve ser 15");
     }
 

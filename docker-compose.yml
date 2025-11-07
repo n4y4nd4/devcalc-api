@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+
+  # 1. Aplicação DevCalc
+  devcalc-api:
+    image: nayand4/devcalc-api:latest
+    container_name: devcalc-api
+    ports:
+      - "7000:7000"
+    networks:
+      - devcalc-net
+    volumes:
+      - data-volume:/app/shared-data 
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "http://localhost:7000/add?a=1&b=1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # 2. Banco de Dados Relacional: PostgreSQL
+  postgres:
+    image: postgres:15-alpine
+    container_name: devcalc-db-postgres
+    environment:
+      POSTGRES_USER: devcalc_user
+      POSTGRES_PASSWORD: devcalc_password
+      POSTGRES_DB: devcalc_db
+    ports:
+      - "5432:5432"
+    networks:
+      - devcalc-net
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - data-volume:/shared-data 
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devcalc_user -d devcalc_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s 
+
+  # 3. Banco de Dados Não Relacional: Redis
+  redis:
+    image: redis:alpine
+    container_name: devcalc-db-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - devcalc-net
+
+  # 4. Container para Teste de Conectividade
+  test-container:
+    image: busybox:latest
+    container_name: connectivity-tester
+    networks:
+      - devcalc-net
+    volumes:
+      - data-volume:/app/shared-data
+    command: sh -c "sleep 3600" 
+    depends_on:
+      devcalc-api:
+        condition: service_healthy 
+      postgres:
+        condition: service_healthy 
+
+networks:
+  devcalc-net:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  data-volume:
